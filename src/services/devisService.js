@@ -1,0 +1,40 @@
+import { uid } from "./storageService";
+export const createDevis = (p) => ({
+  id: uid("devis"),
+  ...p,
+  createdAt: new Date().toISOString(),
+  updatedAt: new Date().toISOString(),
+});
+export const duplicateDevis = (d) => ({
+  ...structuredClone(d),
+  id: uid("devis"),
+  numero: `${d.numero}-COPIE`,
+  statut: "Brouillon",
+  createdAt: new Date().toISOString(),
+  contratId: null,
+});
+export const convertDevisToContract = (d, t, numero) => ({
+  id: uid("contract"),
+  numero,
+  type: t.nom,
+  typeId: t.id,
+  statut: "En préparation",
+  date: new Date().toISOString().slice(0, 10),
+  devisId: d.id,
+  clientId: d.clientId || null,
+  projetId: d.projetId || null,
+  devisNumero: d.numero,
+  companyId: d.companyId || null,
+  entreprise: structuredClone(d.entreprise || {}),
+  client: structuredClone(d.client),
+  projet: structuredClone(d.projet),
+  lignes: structuredClone(d.lignes),
+  totalHT: d.totalHT,
+  totalTVA: d.totalTVA,
+  totalTTC: d.totalTTC,
+  conditions: structuredClone(d.conditions || {}),
+  avance: structuredClone(d.avance || {}),
+  articles: [],
+  technique: {},
+  devise: d.devise || "MAD",
+});

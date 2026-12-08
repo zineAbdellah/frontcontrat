@@ -1,0 +1,1 @@
+export{generateDevisNumber}from'./numberingService';
